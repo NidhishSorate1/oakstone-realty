@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oakstone Realty — Premium Properties</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --stone: #2C2416;
+    --oak: #8B6914;
+    --cream: #FAF7F2;
+    --warm-gray: #E8E2D9;
+    --text: #1A1612;
+    --muted: #7A7268;
+    --accent: #C4973A;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--warm-gray);
+  }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; letter-spacing: 0.04em; color: var(--stone); }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.85rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stone); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta { background: var(--stone); color: var(--cream); padding: 0.65rem 1.6rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--oak); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 4rem;
+    position: relative;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute; top: 15%; left: 0;
+    width: 3px; height: 120px;
+    background: var(--accent);
+  }
+  .hero-tag { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 4vw, 4.5rem); font-weight: 300; line-height: 1.1; color: var(--stone); margin-bottom: 1.8rem; }
+  .hero-title em { font-style: italic; color: var(--accent); }
+  .hero-desc { font-size: 1rem; line-height: 1.8; color: var(--muted); max-width: 420px; margin-bottom: 3rem; }
+  .hero-btns { display: flex; gap: 1rem; }
+  .btn-primary { background: var(--stone); color: var(--cream); padding: 1rem 2.2rem; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+  .btn-primary:hover { background: var(--oak); }
+  .btn-secondary { border: 1px solid var(--stone); color: var(--stone); padding: 1rem 2.2rem; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: all 0.2s; }
+  .btn-secondary:hover { background: var(--stone); color: var(--cream); }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--warm-gray); }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 500; color: var(--stone); }
+  .stat-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.2rem; }
+  .hero-right { position: relative; overflow: hidden; }
+  .hero-right img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-badge {
+    position: absolute; bottom: 3rem; left: -1.5rem;
+    background: var(--cream); padding: 1.5rem 2rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+    min-width: 200px;
+  }
+  .badge-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .badge-val { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 500; color: var(--stone); margin-top: 0.2rem; }
+
+  /* LISTINGS */
+  .listings { padding: 6rem 4rem; }
+  .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; }
+  .section-tag { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 400; color: var(--stone); }
+  .section-link { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stone); text-decoration: none; border-bottom: 1px solid var(--stone); padding-bottom: 2px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .card { background: #fff; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+  .card-img { width: 100%; height: 240px; object-fit: cover; display: block; }
+  .card-body { padding: 1.8rem; }
+  .card-type { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+  .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; color: var(--stone); margin-bottom: 0.4rem; }
+  .card-loc { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.2rem; }
+  .card-meta { display: flex; gap: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--warm-gray); }
+  .meta-item { font-size: 0.8rem; color: var(--muted); }
+  .meta-item strong { display: block; font-size: 0.95rem; color: var(--stone); font-weight: 500; }
+  .card-price { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 500; color: var(--stone); margin-top: 1rem; }
+
+  /* SERVICES */
+  .services { padding: 6rem 4rem; background: var(--stone); }
+  .services .section-tag { color: var(--accent); }
+  .services .section-title { color: var(--cream); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 3.5rem; }
+  .service-card { background: rgba(255,255,255,0.04); padding: 2.8rem 2.5rem; border: 1px solid rgba(255,255,255,0.08); transition: background 0.3s; }
+  .service-card:hover { background: rgba(255,255,255,0.08); }
+  .service-icon { width: 48px; height: 48px; border: 1px solid var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 1.8rem; font-size: 1.3rem; }
+  .service-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--cream); margin-bottom: 0.8rem; }
+  .service-desc { font-size: 0.9rem; line-height: 1.8; color: rgba(250,247,242,0.6); }
+
+  /* TESTIMONIALS */
+  .testimonials { padding: 6rem 4rem; background: var(--warm-gray); }
+  .testimonials .section-title { color: var(--stone); }
+  .testi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 3.5rem; }
+  .testi-card { background: var(--cream); padding: 2.5rem; position: relative; }
+  .testi-quote { font-family: 'Cormorant Garamond', serif; font-size: 4rem; color: var(--accent); line-height: 0.5; margin-bottom: 1.2rem; }
+  .testi-text { font-size: 0.95rem; line-height: 1.9; color: var(--text); font-style: italic; margin-bottom: 1.5rem; }
+  .testi-author { font-size: 0.85rem; font-weight: 500; color: var(--stone); }
+  .testi-role { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+  .stars { color: var(--accent); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+
+  /* CONTACT */
+  .contact { padding: 6rem 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; }
+  .contact-left .section-desc { font-size: 1rem; line-height: 1.8; color: var(--muted); margin-top: 1.2rem; max-width: 380px; }
+  .contact-info { margin-top: 3rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .info-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .info-icon { width: 40px; height: 40px; background: var(--stone); color: var(--cream); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.9rem; }
+  .info-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .info-val { font-size: 0.95rem; color: var(--stone); font-weight: 500; margin-top: 0.2rem; }
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--stone); }
+  input, select, textarea {
+    border: 1px solid var(--warm-gray); background: #fff;
+    padding: 0.85rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text);
+    outline: none; transition: border-color 0.2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--stone); }
+  textarea { height: 120px; resize: vertical; }
+  .form-submit {
+    background: var(--stone); color: var(--cream); border: none;
+    padding: 1rem 2.5rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s, opacity 0.2s; margin-top: 0.5rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .form-submit:hover:not(:disabled) { background: var(--oak); }
+  .form-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* Form status messages */
+  .form-status {
+    padding: 1rem 1.2rem;
+    font-size: 0.9rem;
+    display: none;
+    border-left: 3px solid;
+  }
+  .form-status.success {
+    display: block;
+    background: #f0faf0;
+    border-color: #4caf50;
+    color: #2e7d32;
+  }
+  .form-status.error {
+    display: block;
+    background: #fff5f5;
+    border-color: #f44336;
+    color: #c62828;
+  }
+
+  /* Spinner */
+  .spinner {
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .form-submit.loading .spinner { display: block; }
+  .form-submit.loading .btn-text { opacity: 0.7; }
+
+  /* FOOTER */
+  footer { background: var(--stone); padding: 3rem 4rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--cream); }
+  .footer-logo span { color: var(--accent); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.8rem; color: rgba(250,247,242,0.5); text-decoration: none; letter-spacing: 0.08em; }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-copy { font-size: 0.78rem; color: rgba(250,247,242,0.4); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-left > * { animation: fadeUp 0.7s ease both; }
+  .hero-tag { animation-delay: 0.1s; }
+  .hero-title { animation-delay: 0.2s; }
+  .hero-desc { animation-delay: 0.3s; }
+  .hero-btns { animation-delay: 0.4s; }
+  .hero-stats { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Oak<span>stone</span> Realty</div>
+  <ul class="nav-links">
+    <li><a href="#listings">Listings</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Schedule a Call</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Trusted Real Estate Advisors Since 2008</div>
+    <h1 class="hero-title">Find Your<br><em>Perfect</em><br>Property</h1>
+    <p class="hero-desc">Oakstone Realty brings decades of market expertise to help you buy, sell, or invest with confidence. We're not just agents — we're your long-term partners.</p>
+    <div class="hero-btns">
+      <a href="#listings" class="btn-primary">View Listings</a>
+      <a href="#contact" class="btn-secondary">Get Free Valuation</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">340+</div>
+        <div class="stat-label">Homes Sold</div>
+      </div>
+      <div>
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div>
+        <div class="stat-num">16yr</div>
+        <div class="stat-label">Experience</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&auto=format&fit=crop" alt="Luxury home">
+    <div class="hero-badge">
+      <div class="badge-label">Latest Sale</div>
+      <div class="badge-val">$1.24M</div>
+    </div>
+  </div>
+</section>
+
+<!-- LISTINGS -->
+<section class="listings" id="listings">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">Featured Properties</div>
+      <h2 class="section-title">Current Listings</h2>
+    </div>
+    <a href="#contact" class="section-link">View All Listings</a>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&auto=format&fit=crop" alt="Modern estate">
+      <div class="card-body">
+        <div class="card-type">Modern Estate</div>
+        <div class="card-title">The Ashford Manor</div>
+        <div class="card-loc">📍 Great Falls, VA</div>
+        <div class="card-meta">
+          <div class="meta-item"><strong>5</strong>Beds</div>
+          <div class="meta-item"><strong>4.5</strong>Baths</div>
+          <div class="meta-item"><strong>4,800</strong>Sq Ft</div>
+        </div>
+        <div class="card-price">$1,495,000</div>
+      </div>
+    </div>
+    <div class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&auto=format&fit=crop" alt="Colonial home">
+      <div class="card-body">
+        <div class="card-type">Colonial</div>
+        <div class="card-title">Ridgewood Colonial</div>
+        <div class="card-loc">📍 Sterling Grove, VA</div>
+        <div class="card-meta">
+          <div class="meta-item"><strong>3</strong>Beds</div>
+          <div class="meta-item"><strong>2.5</strong>Baths</div>
+          <div class="meta-item"><strong>2,100</strong>Sq Ft</div>
+        </div>
+        <div class="card-price">$598,000</div>
+      </div>
+    </div>
+    <div class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600&auto=format&fit=crop" alt="Craftsman home">
+      <div class="card-body">
+        <div class="card-type">Craftsman</div>
+        <div class="card-title">Elmwood Craftsman</div>
+        <div class="card-loc">📍 Fairview Park, VA</div>
+        <div class="card-meta">
+          <div class="meta-item"><strong>5</strong>Beds</div>
+          <div class="meta-item"><strong>4</strong>Baths</div>
+          <div class="meta-item"><strong>3,400</strong>Sq Ft</div>
+        </div>
+        <div class="card-price">$892,000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-tag">What We Offer</div>
+  <h2 class="section-title" style="color:var(--cream); font-family:'Cormorant Garamond',serif; font-size:2.6rem; font-weight:400;">Full-Service Real Estate</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏡</div>
+      <div class="service-title">Buyer Representation</div>
+      <p class="service-desc">We guide first-time buyers and seasoned investors through every step — from search to closing — with expert negotiation on your side.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <div class="service-title">Seller Services</div>
+      <p class="service-desc">Professional photography, strategic pricing, and a proven marketing system that consistently gets above-ask offers.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📈</div>
+      <div class="service-title">Investment Properties</div>
+      <p class="service-desc">Identify high-yield opportunities with our market analysis tools and access to off-market deals exclusive to Oakstone clients.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-tag">Client Stories</div>
+  <h2 class="section-title">What Our Clients Say</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Oakstone made buying our first home completely stress-free. They knew exactly what we were looking for before we even did, and negotiated $18,000 below asking price.</p>
+      <div class="testi-author">Sarah & James Holloway</div>
+      <div class="testi-role">First-time homebuyers, Sterling, VA</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">We sold our home in 4 days with multiple offers. The marketing strategy they put together was unlike anything we'd seen from other agents. Absolute professionals.</p>
+      <div class="testi-author">Michael Tran</div>
+      <div class="testi-role">Home seller, Oakwood Heights, VA</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Let's Find Your Home</h2>
+    <p style="font-size:1rem;line-height:1.8;color:var(--muted);margin-top:1.2rem;max-width:380px;">Whether you're buying, selling, or just exploring your options, our team is ready to provide honest, expert guidance with no pressure.</p>
+    <div class="contact-info">
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-label">Phone</div>
+          <div class="info-val">(703) 555-0192</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">✉️</div>
+        <div>
+          <div class="info-label">Email</div>
+          <div class="info-val">hello@oakstone-realty.com</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Office</div>
+          <div class="info-val">482 Crestwood Drive, Suite 200<br>Herndon, VA 20170</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name *</label>
+          <input type="text" id="firstName" name="firstName" placeholder="Jane" required>
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" name="lastName" placeholder="Doe">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" placeholder="(703) 555-0100">
+      </div>
+      <div class="form-group">
+        <label for="interest">I'm Interested In</label>
+        <select id="interest" name="interest">
+          <option>Buying a Home</option>
+          <option>Selling My Home</option>
+          <option>Investment Property</option>
+          <option>Free Home Valuation</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" placeholder="Tell us about your ideal property, timeline, or any questions..." required></textarea>
+      </div>
+
+      <div class="form-status" id="formStatus"></div>
+
+      <button type="submit" class="form-submit" id="submitBtn">
+        <span class="spinner"></span>
+        <span class="btn-text">Send Message →</span>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Oak<span>stone</span> Realty</div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Use</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Oakstone Realty. All rights reserved.</div>
+</footer>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const statusEl = document.getElementById('formStatus');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Clear previous status
+    statusEl.className = 'form-status';
+    statusEl.textContent = '';
+
+    // Client-side validation
+    const firstName = document.getElementById('firstName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!firstName || !email || !message) {
+      statusEl.className = 'form-status error';
+      statusEl.textContent = 'Please fill in all required fields (First Name, Email, Message).';
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      statusEl.className = 'form-status error';
+      statusEl.textContent = 'Please enter a valid email address.';
+      return;
+    }
+
+    // Loading state
+    submitBtn.disabled = true;
+    submitBtn.classList.add('loading');
+
+    const payload = {
+      firstName,
+      lastName: document.getElementById('lastName').value.trim(),
+      email,
+      phone: document.getElementById('phone').value.trim(),
+      interest: document.getElementById('interest').value,
+      message,
+    };
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        statusEl.className = 'form-status success';
+        statusEl.textContent = '✓ Message sent! We\'ll be in touch within one business day.';
+        form.reset();
+      } else {
+        throw new Error(data.error || 'Something went wrong');
+      }
+    } catch (err) {
+      statusEl.className = 'form-status error';
+      statusEl.textContent = 'Sorry, there was a problem sending your message. Please try again or call us directly.';
+      console.error(err);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('loading');
+    }
+  });
+</script>
+
+</body>
+</html>
